@@ -1,0 +1,8 @@
+{
+  "name": "2027-bingo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

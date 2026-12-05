@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="2027 Bingo">
+  <rect width="1200" height="630" fill="#f4ece1"/>
+  <rect x="80" y="70" width="1040" height="490" rx="48" fill="#fbf6ee"/>
+  <text x="600" y="180" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#5a4638">2027 Bingo</text>
+  <text x="600" y="250" text-anchor="middle" font-family="Nunito, sans-serif" font-size="32" fill="#8d7664">Let your friends predict your 2027.</text>
+  <text x="600" y="430" text-anchor="middle" font-family="Nunito, sans-serif" font-size="28" fill="#c45c42">2027bingo.app</text>
+</svg>

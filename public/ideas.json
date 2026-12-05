@@ -1,0 +1,536 @@
+{
+  "categories": [
+    "Career & Money",
+    "Travel & Adventure",
+    "Love & Relationships",
+    "Health & Fitness",
+    "Personal Growth",
+    "Friendship & Social Life",
+    "Hobbies & Creativity",
+    "Funny Predictions",
+    "Unexpected Plot Twists",
+    "Everyday Life"
+  ],
+  "items": [
+    {
+      "category": "Career & Money",
+      "text": "Get a new job"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Ask for a raise"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Start a side hustle"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Quit a draining job"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Land a dream internship"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Go freelance for a month"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Pay off a chunk of debt"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Build a 3-month emergency fund"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Get promoted"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Speak at a conference"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Launch a tiny product"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Negotiate better hours"
+    },
+    {
+      "category": "Career & Money",
+      "text": "Switch industries"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Visit Japan"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Take a solo trip"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "See the Northern Lights"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Road trip with friends"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Sleep in a night train"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Swim in a new ocean"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Hike a famous trail"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Get lost in a new city"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Visit a place from a book"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Camp under a full moon"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Take a last-minute flight"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Cross a border by train"
+    },
+    {
+      "category": "Travel & Adventure",
+      "text": "Watch sunrise from a mountain"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Fall in love"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Go on a great first date"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Move in with someone"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Have a hard conversation"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Rekindle an old friendship"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Write a love letter"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Meet the parents"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Celebrate a big anniversary"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Say I love you first"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "End something that ended"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Make a couple tradition"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Dance in the kitchen"
+    },
+    {
+      "category": "Love & Relationships",
+      "text": "Plan a surprise weekend"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Get fit"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Run a 5K"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Run a marathon"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Sleep 8 hours for a week"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Drink more water than coffee"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Try a new sport"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Do a 30-day stretch streak"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Finally go to that dentist"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Walk 10,000 steps in a day"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Join a rec league"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Cook a week of real meals"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Take a mental health day"
+    },
+    {
+      "category": "Health & Fitness",
+      "text": "Finish a fitness challenge"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Learn a new language"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Read 12 books"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Start therapy"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Keep a journal for 30 days"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Make a big life decision"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Delete an app for a month"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Ask for help sooner"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Learn to say no"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Finish a course"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Get a passport"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Write a letter to 2028 you"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Unfollow the noise"
+    },
+    {
+      "category": "Personal Growth",
+      "text": "Start a morning ritual"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Host a dinner party"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Make a new friend"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Plan a group trip"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Go to a concert"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Join a club"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Have a 3am kitchen talk"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Send a voice note instead"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Reunite with a hometown friend"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Start a group chat tradition"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Go dancing"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Attend a wedding"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Make a friend at work"
+    },
+    {
+      "category": "Friendship & Social Life",
+      "text": "Throw a themed party"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Start a new hobby"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Learn to cook"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Learn an instrument"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Finish a creative project"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Plant something that lives"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Take a pottery class"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Post your art in public"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Write a short story"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Start a tiny newsletter"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Film a silly video"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Make a playlist for someone"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Paint a room"
+    },
+    {
+      "category": "Hobbies & Creativity",
+      "text": "Build something with your hands"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Go viral"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Become a local legend"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Cry in a grocery store"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Buy a plant and not kill it"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Get a chaotic haircut"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Miss a train dramatically"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Become a soup person"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Win a tiny prize"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Talk to a celebrity"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Start saying \"we should get coffee\""
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Accidentally become a morning person"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Own too many mugs"
+    },
+    {
+      "category": "Funny Predictions",
+      "text": "Get recognized in public"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Move abroad"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Get a cat"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Get a dog"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Change cities"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "A plot twist you cannot see yet"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Meet someone who changes the year"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "A door closes, a better one opens"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Get news that rewrites the plan"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Find a community that fits"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "A lucky coincidence lands"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "Something you feared turns out fine"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "A quiet year becomes loud"
+    },
+    {
+      "category": "Unexpected Plot Twists",
+      "text": "You become the surprise"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Dream trip"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Deep-clean one drawer"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Cook for someone you love"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Buy flowers for no reason"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Fix the thing you keep ignoring"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Make a new favorite cafe"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Watch a sunrise on purpose"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Spend a day offline"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Write a thank-you note"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Upgrade a daily ritual"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Clear out a closet"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Learn one useful adult skill"
+    },
+    {
+      "category": "Everyday Life",
+      "text": "Have a perfect ordinary Sunday"
+    }
+  ]
+}
