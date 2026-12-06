@@ -1,0 +1,22 @@
+  namespace: dev
+          image: ghcr.io/zeroornull/2027bingo:latest
+          imagePullPolicy: Always
+  namespace: dev
+  namespace: dev
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: bingo
+  namespace: dev
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`bingo.173114.xyz`)
+      services:
+        - name: bingo
+          port: 2027
+  tls:
+    secretName: wildcard-173114-xyz
