@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "./api";
 import { cellsWithLines } from "./board";
@@ -12,20 +14,20 @@ import {
   type ThemeId,
 } from "./lib/bingo-core";
 import { downloadPoster } from "./poster";
-import { AboutPage } from "./pages/AboutPage";
-import { CardPage } from "./pages/CardPage";
-import { CreatePage } from "./pages/CreatePage";
-import { EmptyCardPage } from "./pages/EmptyCardPage";
-import { EmptyManagePage } from "./pages/EmptyManagePage";
-import { GeneratorPage } from "./pages/GeneratorPage";
-import { IdeasPage } from "./pages/IdeasPage";
-import { LegalPage } from "./pages/LegalPage";
-import { ManageGate, ManagePage } from "./pages/ManagePage";
-import { MissingPage } from "./pages/MissingPage";
-import { PlayPage } from "./pages/PlayPage";
-import { PredictionsPage } from "./pages/PredictionsPage";
-import { TemplatesPage } from "./pages/TemplatesPage";
-import { HomePage } from "./pages/HomePage";
+import { AboutPage } from "./views/AboutPage";
+import { CardPage } from "./views/CardPage";
+import { CreatePage } from "./views/CreatePage";
+import { EmptyCardPage } from "./views/EmptyCardPage";
+import { EmptyManagePage } from "./views/EmptyManagePage";
+import { GeneratorPage } from "./views/GeneratorPage";
+import { IdeasPage } from "./views/IdeasPage";
+import { LegalPage } from "./views/LegalPage";
+import { ManageGate, ManagePage } from "./views/ManagePage";
+import { MissingPage } from "./views/MissingPage";
+import { PlayPage } from "./views/PlayPage";
+import { PredictionsPage } from "./views/PredictionsPage";
+import { TemplatesPage } from "./views/TemplatesPage";
+import { HomePage } from "./views/HomePage";
 import { Chrome } from "./shell/Chrome";
 import { blankMan, blankPub, type Idea, type ManageCard, type ManUi, type PublicCard, type PubUi } from "./types";
 
