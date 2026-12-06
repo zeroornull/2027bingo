@@ -1,8 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bingo
   namespace: dev
+  labels:
+    app: bingo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bingo
+  template:
+    metadata:
+      labels:
+        app: bingo
+    spec:
+      containers:
+        - name: bingo
           image: ghcr.io/zeroornull/2027bingo:latest
           imagePullPolicy: Always
+          ports:
+            - containerPort: 2027
+          env:
+            - name: PORT
+              value: "2027"
+            - name: BINGO_DATA
+              value: /data/cards.json
+            - name: BINGO_STATIC
+              value: /app/dist
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: bingo-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bingo
   namespace: dev
+spec:
+  selector:
+    app: bingo
+  ports:
+    - port: 2027
+      targetPort: 2027
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bingo-data
   namespace: dev
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
