@@ -1,185 +1,179 @@
-"use client";
+<script lang="ts">
+  import { untrack } from "svelte";
+  import { api } from "./api";
+  import { cellsWithLines } from "./board";
+  import { provideLocale } from "./locale";
+  import {
+    bingoLinePositions,
+    openPositions,
+    SAMPLE,
+    shapeCells,
+    shareText,
+    type Cell,
+    type ThemeId,
+  } from "./lib/bingo-core";
+  import { downloadPoster } from "./poster";
+  import AboutPage from "./views/AboutPage.svelte";
+  import CardPage from "./views/CardPage.svelte";
+  import CreatePage from "./views/CreatePage.svelte";
+  import EmptyCardPage from "./views/EmptyCardPage.svelte";
+  import EmptyManagePage from "./views/EmptyManagePage.svelte";
+  import GeneratorPage from "./views/GeneratorPage.svelte";
+  import IdeasPage from "./views/IdeasPage.svelte";
+  import LegalPage from "./views/LegalPage.svelte";
+  import ManagePage from "./views/ManagePage.svelte";
+  import MissingPage from "./views/MissingPage.svelte";
+  import PlayPage from "./views/PlayPage.svelte";
+  import PredictionsPage from "./views/PredictionsPage.svelte";
+  import TemplatesPage from "./views/TemplatesPage.svelte";
+  import HomePage from "./views/HomePage.svelte";
+  import Chrome from "./shell/Chrome.svelte";
+  import { blankMan, blankPub, type Idea, type ManageCard, type ManUi, type PublicCard, type PubUi } from "./types";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { api } from "./api";
-import { cellsWithLines } from "./board";
-import { LocaleProvider } from "./locale";
-import {
-  bingoLinePositions,
-  openPositions,
-  SAMPLE,
-  shapeCells,
-  shareText,
-  type Cell,
-  type ThemeId,
-} from "./lib/bingo-core";
-import { downloadPoster } from "./poster";
-import { AboutPage } from "./views/AboutPage";
-import { CardPage } from "./views/CardPage";
-import { CreatePage } from "./views/CreatePage";
-import { EmptyCardPage } from "./views/EmptyCardPage";
-import { EmptyManagePage } from "./views/EmptyManagePage";
-import { GeneratorPage } from "./views/GeneratorPage";
-import { IdeasPage } from "./views/IdeasPage";
-import { LegalPage } from "./views/LegalPage";
-import { ManageGate, ManagePage } from "./views/ManagePage";
-import { MissingPage } from "./views/MissingPage";
-import { PlayPage } from "./views/PlayPage";
-import { PredictionsPage } from "./views/PredictionsPage";
-import { TemplatesPage } from "./views/TemplatesPage";
-import { HomePage } from "./views/HomePage";
-import { Chrome } from "./shell/Chrome";
-import { blankMan, blankPub, type Idea, type ManageCard, type ManUi, type PublicCard, type PubUi } from "./types";
-
-const TITLES: Record<string, string> = {
-  home: "2027 Bingo Card Maker – Let Your Friends Predict Your 2027",
-  create: "Create Your 2027 Bingo Card",
-  generator: "Free 2027 Bingo Card Generator & Maker",
-  ideas: "2027 Bingo Card Ideas: 100+ Fun Predictions for the New Year",
-  predictions: "2027 Predictions Bingo – Make Fun Predictions With Friends",
-  templates: "Free 2027 Bingo Card Templates",
-  play: "How to Play 2027 Bingo",
-  about: "About 2027 Bingo",
-  privacy: "Privacy – 2027 Bingo",
-  terms: "Terms – 2027 Bingo",
-};
-
-const HOME_DESC =
-  "Create your free 2027 bingo card, invite friends to predict what will happen to you, and see which predictions come true. No sign-up required.";
-
-type RouteName =
-  | "home"
-  | "create"
-  | "ideas"
-  | "generator"
-  | "play"
-  | "templates"
-  | "predictions"
-  | "about"
-  | "privacy"
-  | "terms"
-  | "card"
-  | "manage"
-  | "missing";
-
-type Route = { name: RouteName; slug: string; locale: string };
-
-type State = {
-  route: Route;
-  toast: string;
-  ideas: Idea[];
-  categories: string[];
-  ideasQ: string;
-  homeCells: Cell[];
-  create: { nickname: string; theme: ThemeId; error: string; busy: boolean };
-  gen: {
-    title: string;
-    nickname: string;
-    theme: ThemeId;
-    map: Record<number, string>;
-    edit: number | null;
-    draft: string;
-    error: string;
-    busy: boolean;
+  const TITLES: Record<string, string> = {
+    home: "2027 Bingo Card Maker – Let Your Friends Predict Your 2027",
+    create: "Create Your 2027 Bingo Card",
+    generator: "Free 2027 Bingo Card Generator & Maker",
+    ideas: "2027 Bingo Card Ideas: 100+ Fun Predictions for the New Year",
+    predictions: "2027 Predictions Bingo – Make Fun Predictions With Friends",
+    templates: "Free 2027 Bingo Card Templates",
+    play: "How to Play 2027 Bingo",
+    about: "About 2027 Bingo",
+    privacy: "Privacy – 2027 Bingo",
+    terms: "Terms – 2027 Bingo",
   };
-  pub: PublicCard | null;
-  pubUi: PubUi;
-  man: ManageCard | null;
-  manToken: string;
-  manUi: ManUi;
-};
 
-function parse(pathname: string): Route {
-  let path = pathname || "/";
-  let locale = "";
-  if (path === "/zh" || path.startsWith("/zh/")) {
-    locale = "zh";
-    path = path.slice(3) || "/";
-  }
-  const parts = path.split("/").filter(Boolean);
-  const queryId = new URLSearchParams(location.search).get("r") || "";
-  const slug = parts[1] ? decodeURIComponent(parts[1]) : queryId;
-  const name: RouteName =
-    path === "/" ? "home"
-    : path === "/create" ? "create"
-    : path === "/ideas" ? "ideas"
-    : path === "/generator" ? "generator"
-    : path === "/how-to-play" ? "play"
-    : path === "/templates" ? "templates"
-    : path === "/predictions" ? "predictions"
-    : path === "/about" ? "about"
-    : path === "/privacy" ? "privacy"
-    : path === "/terms" ? "terms"
-    : parts[0] === "b" ? "card"
-    : parts[0] === "manage" ? "manage"
-    : "missing";
-  return { name, slug, locale };
-}
+  const HOME_DESC =
+    "Create your free 2027 bingo card, invite friends to predict what will happen to you, and see which predictions come true. No sign-up required.";
 
-function initialMap() {
-  const map: Record<number, string> = {};
-  for (const cell of SAMPLE) map[cell.position] = cell.content;
-  return map;
-}
+  type RouteName =
+    | "home"
+    | "create"
+    | "ideas"
+    | "generator"
+    | "play"
+    | "templates"
+    | "predictions"
+    | "about"
+    | "privacy"
+    | "terms"
+    | "card"
+    | "manage"
+    | "missing";
 
-function initialState(): State {
-  return {
-    route: parse(location.pathname),
-    toast: "",
-    ideas: [],
-    categories: [],
-    ideasQ: "",
-    homeCells: shapeCells(SAMPLE.map((cell, index) => ({ ...cell, id: `sample-${index}`, contributorName: "friends", isCompleted: false }))),
-    create: { nickname: "", theme: "cozy", error: "", busy: false },
+  type Route = { name: RouteName; slug: string; locale: string };
+
+  type State = {
+    route: Route;
+    toast: string;
+    ideas: Idea[];
+    categories: string[];
+    ideasQ: string;
+    homeCells: Cell[];
+    create: { nickname: string; theme: ThemeId; error: string; busy: boolean };
     gen: {
-      title: "My 2027 Bingo",
-      nickname: "Me",
-      theme: "cozy",
-      map: initialMap(),
-      edit: null,
-      draft: "",
-      error: "",
-      busy: false,
-    },
-    pub: null,
-    pubUi: blankPub(),
-    man: null,
-    manToken: "",
-    manUi: blankMan(),
+      title: string;
+      nickname: string;
+      theme: ThemeId;
+      map: Record<number, string>;
+      edit: number | null;
+      draft: string;
+      error: string;
+      busy: boolean;
+    };
+    pub: PublicCard | null;
+    pubUi: PubUi;
+    man: ManageCard | null;
+    manToken: string;
+    manUi: ManUi;
   };
-}
 
-function messageOf(error: unknown) {
-  return error instanceof Error ? error.message : "Request failed";
-}
+  function parse(pathname: string): Route {
+    let path = pathname || "/";
+    let locale = "";
+    if (path === "/zh" || path.startsWith("/zh/")) {
+      locale = "zh";
+      path = path.slice(3) || "/";
+    }
+    const parts = path.split("/").filter(Boolean);
+    const queryId = new URLSearchParams(location.search).get("r") || "";
+    const slug = parts[1] ? decodeURIComponent(parts[1]) : queryId;
+    const name: RouteName =
+      path === "/" ? "home"
+      : path === "/create" ? "create"
+      : path === "/ideas" ? "ideas"
+      : path === "/generator" ? "generator"
+      : path === "/how-to-play" ? "play"
+      : path === "/templates" ? "templates"
+      : path === "/predictions" ? "predictions"
+      : path === "/about" ? "about"
+      : path === "/privacy" ? "privacy"
+      : path === "/terms" ? "terms"
+      : parts[0] === "b" ? "card"
+      : parts[0] === "manage" ? "manage"
+      : "missing";
+    return { name, slug, locale };
+  }
 
-export function App() {
-  const [state, setState] = useState(initialState);
-  const stateRef = useRef(state);
-  stateRef.current = state;
-  const toastTimer = useRef(0);
-  const routeSeq = useRef(0);
-  const submitGuard = useRef(false);
+  function initialMap() {
+    const map: Record<number, string> = {};
+    for (const cell of SAMPLE) map[cell.position] = cell.content;
+    return map;
+  }
+
+  function initialState(): State {
+    return {
+      route: parse(location.pathname),
+      toast: "",
+      ideas: [],
+      categories: [],
+      ideasQ: "",
+      homeCells: shapeCells(SAMPLE.map((cell, index) => ({ ...cell, id: `sample-${index}`, contributorName: "friends", isCompleted: false }))),
+      create: { nickname: "", theme: "cozy", error: "", busy: false },
+      gen: {
+        title: "My 2027 Bingo",
+        nickname: "Me",
+        theme: "cozy",
+        map: initialMap(),
+        edit: null,
+        draft: "",
+        error: "",
+        busy: false,
+      },
+      pub: null,
+      pubUi: blankPub(),
+      man: null,
+      manToken: "",
+      manUi: blankMan(),
+    };
+  }
+
+  function messageOf(error: unknown) {
+    return error instanceof Error ? error.message : "Request failed";
+  }
+
+  let state = $state(initialState());
+  let toastTimer = 0;
+  let routeSeq = 0;
+  let submitGuard = false;
+
+  provideLocale(() => state.route.locale);
 
   function commit(recipe: (current: State) => State) {
-    setState((prev) => {
-      const next = recipe(prev);
-      stateRef.current = next;
-      return next;
-    });
+    state = recipe(state);
   }
 
   function toast(message: string) {
     commit((current) => ({ ...current, toast: message }));
-    window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => {
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
       commit((current) => ({ ...current, toast: "" }));
     }, 2200);
   }
 
   function sampleIdeas(count: number, exclude: string[] = []) {
     const skip = new Set(exclude.map((item) => item.trim().toLowerCase()));
-    const pool = stateRef.current.ideas.map((item) => item.text).filter((text) => !skip.has(text.toLowerCase()));
+    const pool = state.ideas.map((item) => item.text).filter((text) => !skip.has(text.toLowerCase()));
     for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -192,7 +186,7 @@ export function App() {
   }
 
   function genCells() {
-    const gen = stateRef.current.gen;
+    const gen = state.gen;
     return shapeCells(
       openPositions()
         .filter((position) => gen.map[position])
@@ -207,7 +201,7 @@ export function App() {
   }
 
   async function poster(format: string) {
-    const current = stateRef.current;
+    const current = state;
     try {
       if (current.route.name === "generator") {
         await downloadPoster({
@@ -269,8 +263,8 @@ export function App() {
       const created = await api<{ slug: string; ownerToken: string; recoveryPath: string }>("/api/bingo/cards", {
         method: "POST",
         body: {
-          nickname: stateRef.current.create.nickname,
-          theme: stateRef.current.create.theme,
+          nickname: state.create.nickname,
+          theme: state.create.theme,
           mode: "friends",
           referrerCardId: query.get("from") || "",
           source: query.get("utm_source") || "",
@@ -287,7 +281,7 @@ export function App() {
 
   async function convertCard() {
     commit((current) => ({ ...current, gen: { ...current.gen, busy: true, error: "" } }));
-    const gen = stateRef.current.gen;
+    const gen = state.gen;
     try {
       const created = await api<{ slug: string; ownerToken: string; recoveryPath: string }>("/api/bingo/cards", {
         method: "POST",
@@ -309,13 +303,13 @@ export function App() {
   }
 
   async function unlock() {
-    const current = stateRef.current;
+    const current = state;
     try {
       const man = await api<ManageCard>(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}/session`, {
         method: "POST",
         body: { token: current.manUi.key },
       });
-      const token = stateRef.current.manUi.key;
+      const token = state.manUi.key;
       localStorage.setItem(`bingo:owner:${current.route.slug}`, token);
       commit((latest) => ({
         ...latest,
@@ -350,7 +344,7 @@ export function App() {
           token = stored;
         }
       }
-      if (seq !== routeSeq.current) return;
+      if (seq !== routeSeq) return;
       commit((current) => ({
         ...current,
         man,
@@ -358,7 +352,7 @@ export function App() {
         manUi: { ...current.manUi, nick: man.nickname, gate: false, loading: false },
       }));
     } catch (error) {
-      if (seq !== routeSeq.current) return;
+      if (seq !== routeSeq) return;
       commit((current) => ({
         ...current,
         manUi: { ...current.manUi, gate: true, err: fromHash ? messageOf(error) : "", loading: false },
@@ -367,7 +361,7 @@ export function App() {
   }
 
   async function loadRoute() {
-    const seq = ++routeSeq.current;
+    const seq = ++routeSeq;
     const route = parse(location.pathname);
     commit((current) => ({
       ...current,
@@ -380,10 +374,10 @@ export function App() {
     if (route.name === "card" && route.slug) {
       try {
         const pub = await api<PublicCard>(`/api/bingo/cards/${encodeURIComponent(route.slug)}`);
-        if (seq !== routeSeq.current) return;
+        if (seq !== routeSeq) return;
         commit((current) => ({ ...current, pub }));
       } catch {
-        if (seq !== routeSeq.current) return;
+        if (seq !== routeSeq) return;
         commit((current) => ({ ...current, pubUi: { ...current.pubUi, missing: true } }));
       }
     }
@@ -395,15 +389,34 @@ export function App() {
     void loadRoute();
   }
 
+  function applyField(field: string, value: string) {
+    commit((current) => {
+      if (field === "nickname") return { ...current, create: { ...current.create, nickname: value } };
+      if (field === "title") return { ...current, gen: { ...current.gen, title: value } };
+      if (field === "genName") return { ...current, gen: { ...current.gen, nickname: value } };
+      if (field === "draft") return { ...current, gen: { ...current.gen, draft: value } };
+      if (field === "ideasQ") return { ...current, ideasQ: value };
+      if (field === "predict") {
+        if (current.pubUi.open) return { ...current, pubUi: { ...current.pubUi, content: value } };
+        if (current.manUi.open) return { ...current, manUi: { ...current.manUi, content: value } };
+      }
+      if (field === "who") return { ...current, pubUi: { ...current.pubUi, name: value } };
+      if (field === "key") return { ...current, manUi: { ...current.manUi, key: value } };
+      if (field === "reason") return { ...current, pubUi: { ...current.pubUi, reason: value } };
+      if (field === "nick") return { ...current, manUi: { ...current.manUi, nick: value } };
+      return current;
+    });
+  }
+
   async function handleSubmit(event: Event) {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
     if (form.dataset.dialog) {
       event.preventDefault();
-      if (submitGuard.current) return;
-      submitGuard.current = true;
+      if (submitGuard) return;
+      submitGuard = true;
       try {
-        const current = stateRef.current;
+        const current = state;
         if (current.pubUi.open && current.pub) {
           try {
             await api(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}/predictions`, {
@@ -423,12 +436,12 @@ export function App() {
             if (cell.content && cell.id) {
               await api(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}/predictions/${cell.id}`, {
                 method: "POST",
-                body: { action: "unplace", token: current.manToken },
+                body: { action: "unplace", token: state.manToken },
               });
             }
             const man = await api<ManageCard>(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}/predictions`, {
               method: "POST",
-              body: { asOwner: true, position: cell.position, content: stateRef.current.manUi.content, token: current.manToken },
+              body: { asOwner: true, position: cell.position, content: state.manUi.content, token: state.manToken },
             });
             commit((latest) => ({ ...latest, man, manUi: { ...latest.manUi, open: false, busy: false } }));
           } catch (error) {
@@ -436,16 +449,16 @@ export function App() {
           }
         }
       } finally {
-        submitGuard.current = false;
+        submitGuard = false;
       }
       return;
     }
     if (form.dataset.report) {
       event.preventDefault();
-      if (submitGuard.current) return;
-      submitGuard.current = true;
+      if (submitGuard) return;
+      submitGuard = true;
       try {
-        const current = stateRef.current;
+        const current = state;
         await api(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}/report`, {
           method: "POST",
           body: { reason: current.pubUi.reason },
@@ -455,12 +468,12 @@ export function App() {
       } catch (error) {
         toast(messageOf(error));
       } finally {
-        submitGuard.current = false;
+        submitGuard = false;
       }
     }
   }
 
-  useEffect(() => {
+  $effect(() => untrack(() => {
     const app = document.querySelector("#app");
     if (!app) return;
     const onClick = (event: Event) => {
@@ -493,7 +506,7 @@ export function App() {
       const theme = target.closest("[data-theme]");
       if (theme instanceof HTMLElement && theme.dataset.theme) {
         const id = theme.dataset.theme as ThemeId;
-        const current = stateRef.current;
+        const current = state;
         if (current.route.name === "manage" && current.man) {
           void (async () => {
             try {
@@ -512,7 +525,7 @@ export function App() {
       const cellBtn = target.closest("[data-cell]");
       if (cellBtn instanceof HTMLButtonElement && !cellBtn.disabled) {
         const position = Number(cellBtn.dataset.cell);
-        const current = stateRef.current;
+        const current = state;
         if (current.route.name === "generator") {
           commit((latest) => ({
             ...latest,
@@ -553,7 +566,7 @@ export function App() {
       }
       const mod = target.closest("[data-mod]");
       if (mod instanceof HTMLElement && mod.dataset.mod && mod.dataset.id) {
-        const current = stateRef.current;
+        const current = state;
         void (async () => {
           try {
             const man = await api<ManageCard>(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}/predictions/${mod.dataset.id}`, {
@@ -592,16 +605,16 @@ export function App() {
         return;
       }
       if (action === "predict") {
-        const empty = stateRef.current.pub?.cells.find((cell) => !cell.content && !cell.isFree);
+        const empty = state.pub?.cells.find((cell) => !cell.content && !cell.isFree);
         openPredict(empty ? empty.position : null);
         return;
       }
       if (action === "copy-link") {
-        void copy(shareText(cardUrl(stateRef.current.route.slug)), "Invite copied");
+        void copy(shareText(cardUrl(state.route.slug)), "Invite copied");
         return;
       }
       if (action === "native-share") {
-        const current = stateRef.current;
+        const current = state;
         const url = cardUrl(current.route.slug);
         const text = shareText(url);
         const nickname = current.pub?.nickname || current.man?.nickname || "";
@@ -611,7 +624,7 @@ export function App() {
         return;
       }
       if (action === "toggle-poster") {
-        if (stateRef.current.route.name === "manage") {
+        if (state.route.name === "manage") {
           void poster("post");
           return;
         }
@@ -627,7 +640,7 @@ export function App() {
         return;
       }
       if (action === "copy-private") {
-        const current = stateRef.current;
+        const current = state;
         if (!current.manToken) {
           toast("Unlock the card again to copy its key.");
           return;
@@ -637,7 +650,7 @@ export function App() {
         return;
       }
       if (action === "save-card") {
-        const current = stateRef.current;
+        const current = state;
         void (async () => {
           try {
             const man = await api<ManageCard>(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}`, {
@@ -654,7 +667,7 @@ export function App() {
       }
       if (action === "delete-card") {
         if (!confirm("Delete this card and its predictions?")) return;
-        const current = stateRef.current;
+        const current = state;
         void (async () => {
           await api(`/api/bingo/cards/${encodeURIComponent(current.route.slug)}`, { method: "DELETE" });
           localStorage.removeItem(`bingo:owner:${current.route.slug}`);
@@ -666,8 +679,25 @@ export function App() {
     const onSubmit = (event: Event) => {
       void handleSubmit(event);
     };
+    const onInput = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+      if (target.dataset.field) {
+        applyField(target.dataset.field, target.value);
+        return;
+      }
+      if (target instanceof HTMLInputElement && target.type === "radio" && target.name === "theme") {
+        const id = target.value as ThemeId;
+        commit((current) => {
+          if (current.route.name === "create") return { ...current, create: { ...current.create, theme: id } };
+          if (current.route.name === "generator") return { ...current, gen: { ...current.gen, theme: id } };
+          return current;
+        });
+      }
+    };
     app.addEventListener("click", onClick);
     app.addEventListener("submit", onSubmit);
+    app.addEventListener("input", onInput);
     const onPop = () => {
       void loadRoute();
     };
@@ -681,122 +711,76 @@ export function App() {
     return () => {
       app.removeEventListener("click", onClick);
       app.removeEventListener("submit", onSubmit);
+      app.removeEventListener("input", onInput);
       window.removeEventListener("popstate", onPop);
-      window.clearTimeout(toastTimer.current);
+      window.clearTimeout(toastTimer);
     };
-  }, []);
+  }));
 
-  useEffect(() => {
+  $effect(() => {
     const name = state.route.name;
-    if (name === "card" && state.pub) document.title = `Predict ${state.pub.nickname}'s 2027 – Fill Their Bingo Card!`;
+    const pub = state.pub;
+    if (name === "card" && pub) document.title = `Predict ${pub.nickname}'s 2027 – Fill Their Bingo Card!`;
     else if (name === "manage") document.title = "Manage your 2027 Bingo card";
     else if (name === "missing") document.title = "This 2027 bingo page is not here";
     else document.title = TITLES[name] || "2027 Bingo";
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", name === "home" ? HOME_DESC : document.title);
-  }, [state.route.name, state.pub]);
+  });
+</script>
 
-  const { route } = state;
-  const onDialogSubmit = (event: FormEvent<HTMLFormElement>) => {
-    void handleSubmit(event.nativeEvent);
-  };
-  let page;
-  if (route.name === "home") page = <HomePage cells={state.homeCells} />;
-  else if (route.name === "create") {
-    page = (
-      <CreatePage
-        nickname={state.create.nickname}
-        theme={state.create.theme}
-        error={state.create.error}
-        busy={state.create.busy}
-        onNickname={(nickname) => commit((current) => ({ ...current, create: { ...current.create, nickname } }))}
-        onTheme={(theme) => commit((current) => ({ ...current, create: { ...current.create, theme } }))}
-      />
-    );
-  } else if (route.name === "ideas") {
-    page = (
-      <IdeasPage
-        ideas={state.ideas}
-        categories={state.categories}
-        query={state.ideasQ}
-        onQuery={(ideasQ) => commit((current) => ({ ...current, ideasQ }))}
-      />
-    );
-  } else if (route.name === "generator") {
-    page = (
-      <GeneratorPage
-        title={state.gen.title}
-        nickname={state.gen.nickname}
-        theme={state.gen.theme}
-        map={state.gen.map}
-        edit={state.gen.edit}
-        draft={state.gen.draft}
-        error={state.gen.error}
-        busy={state.gen.busy}
-        onTitle={(title) => commit((current) => ({ ...current, gen: { ...current.gen, title } }))}
-        onNickname={(nickname) => commit((current) => ({ ...current, gen: { ...current.gen, nickname } }))}
-        onDraft={(draft) => commit((current) => ({ ...current, gen: { ...current.gen, draft } }))}
-        onTheme={(theme) => commit((current) => ({ ...current, gen: { ...current.gen, theme } }))}
-      />
-    );
-  } else if (route.name === "templates") page = <TemplatesPage />;
-  else if (route.name === "play") page = <PlayPage />;
-  else if (route.name === "predictions") page = <PredictionsPage />;
-  else if (route.name === "about") page = <AboutPage />;
-  else if (route.name === "privacy" || route.name === "terms") page = <LegalPage kind={route.name} />;
-  else if (route.name === "missing") page = <MissingPage />;
-  else if (route.name === "card" && !route.slug) page = <EmptyCardPage />;
-  else if (route.name === "manage" && !route.slug) page = <EmptyManagePage />;
-  else if (route.name === "card" && state.pubUi.missing) page = <MissingPage />;
-  else if (route.name === "card" && !state.pub) {
-    page = (
-      <Chrome theme="cozy" toast={state.toast}>
-        <p className="loading">Loading card…</p>
-      </Chrome>
-    );
-  } else if (route.name === "card" && state.pub) {
-    page = (
-      <Chrome theme={state.pub.theme} toast={state.toast}>
-        <CardPage
-          slug={route.slug}
-          card={state.pub}
-          cells={cellsWithLines(state.pub.cells, true)}
-          ui={state.pubUi}
-          onContent={(content) => commit((current) => ({ ...current, pubUi: { ...current.pubUi, content } }))}
-          onName={(name) => commit((current) => ({ ...current, pubUi: { ...current.pubUi, name } }))}
-          onReason={(reason) => commit((current) => ({ ...current, pubUi: { ...current.pubUi, reason } }))}
-          onSubmit={onDialogSubmit}
-        />
-      </Chrome>
-    );
-  } else if (route.name === "manage" && state.manUi.loading) {
-    page = (
-      <Chrome theme={state.man?.theme || "cozy"} toast={state.toast}>
-        <p className="loading">Loading your card…</p>
-      </Chrome>
-    );
-  } else if (route.name === "manage" && (state.manUi.gate || !state.man)) {
-    page = (
-      <Chrome theme={state.man?.theme || "cozy"} toast={state.toast}>
-        <ManageGate ui={state.manUi} onKey={(key) => commit((current) => ({ ...current, manUi: { ...current.manUi, key } }))} />
-      </Chrome>
-    );
-  } else if (route.name === "manage" && state.man) {
-    const card = state.man;
-    page = (
-      <Chrome theme={card.theme} toast={state.toast}>
-        <ManagePage
-          slug={route.slug}
-          card={card}
-          cells={cellsWithLines(card.cells, card.completionOpen)}
-          ui={state.manUi}
-          onNick={(nick) => commit((current) => ({ ...current, manUi: { ...current.manUi, nick } }))}
-          onContent={(content) => commit((current) => ({ ...current, manUi: { ...current.manUi, content } }))}
-          onSubmit={onDialogSubmit}
-        />
-      </Chrome>
-    );
-  }
-
-  return <LocaleProvider locale={route.locale}>{page}</LocaleProvider>;
-}
+{#if state.route.name === "home"}
+  <HomePage cells={state.homeCells} />
+{:else if state.route.name === "create"}
+  <CreatePage nickname={state.create.nickname} theme={state.create.theme} error={state.create.error} busy={state.create.busy} />
+{:else if state.route.name === "ideas"}
+  <IdeasPage ideas={state.ideas} categories={state.categories} query={state.ideasQ} />
+{:else if state.route.name === "generator"}
+  <GeneratorPage
+    title={state.gen.title}
+    nickname={state.gen.nickname}
+    theme={state.gen.theme}
+    map={state.gen.map}
+    edit={state.gen.edit}
+    draft={state.gen.draft}
+    error={state.gen.error}
+    busy={state.gen.busy}
+  />
+  <TemplatesPage />
+{:else if state.route.name === "play"}
+  <PlayPage />
+{:else if state.route.name === "predictions"}
+  <PredictionsPage />
+{:else if state.route.name === "about"}
+  <AboutPage />
+{:else if state.route.name === "privacy" || state.route.name === "terms"}
+  <LegalPage kind={state.route.name} />
+{:else if state.route.name === "missing"}
+  <MissingPage />
+{:else if state.route.name === "card" && !state.route.slug}
+  <EmptyCardPage />
+{:else if state.route.name === "manage" && !state.route.slug}
+  <EmptyManagePage />
+{:else if state.route.name === "card" && state.pubUi.missing}
+  <MissingPage />
+{:else if state.route.name === "card" && !state.pub}
+  <Chrome theme="cozy" toast={state.toast}>
+    <p class="loading">Loading card…</p>
+  </Chrome>
+{:else if state.route.name === "card" && state.pub}
+  <Chrome theme={state.pub.theme} toast={state.toast}>
+    <CardPage slug={state.route.slug} card={state.pub} cells={cellsWithLines(state.pub.cells, true)} ui={state.pubUi} />
+  </Chrome>
+{:else if state.route.name === "manage" && state.manUi.loading}
+  <Chrome theme={state.man?.theme || "cozy"} toast={state.toast}>
+    <p class="loading">Loading your card…</p>
+  </Chrome>
+{:else if state.route.name === "manage" && (state.manUi.gate || !state.man)}
+  <Chrome theme={state.man?.theme || "cozy"} toast={state.toast}>
+    <ManagePage gate ui={state.manUi} />
+  </Chrome>
+{:else if state.route.name === "manage" && state.man}
+  <Chrome theme={state.man.theme} toast={state.toast}>
+    <ManagePage slug={state.route.slug} card={state.man} cells={cellsWithLines(state.man.cells, state.man.completionOpen)} ui={state.manUi} />
+  </Chrome>
+{/if}
